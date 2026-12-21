@@ -14,6 +14,25 @@
   padding: $space-md $space-screen-sm-margin $space-xxl;
 }
 
+.statusCluster {
+  display: grid;
+  gap: $space-md;
+  min-inline-size: 0;
+  margin-top: $space-section-gap;
+}
+
+.statusSide {
+  display: grid;
+  gap: $space-md;
+  min-inline-size: 0;
+  align-content: start;
+}
+
+.statusCluster > *,
+.statusSide > * {
+  margin-top: 0;
+}
+
 @media (min-width: $breakpoint-md) {
   .main {
     padding: $space-lg $space-screen-md-margin $space-xxl;
@@ -22,6 +41,12 @@
 
 @media (min-width: $breakpoint-lg) {
   .main {
-    padding: $space-xl $space-screen-lg-margin $space-xxl;
+    padding: $space-lg $space-screen-lg-margin $space-xl;
+  }
+
+  .statusCluster {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: start;
+    gap: $space-lg;
   }
 }

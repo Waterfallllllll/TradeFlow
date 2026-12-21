@@ -1,11 +1,13 @@
 @use "tokens" as *;
 
 .section {
+  container-type: inline-size;
+  min-inline-size: 0;
   margin-top: $space-section-gap;
 }
 
 .heading {
-  margin-bottom: $space-md;
+  margin-bottom: $space-sm;
   color: $color-primary;
   font-size: $font-size-headline-sm;
   font-weight: $font-weight-semibold;
@@ -20,8 +22,16 @@
   border-radius: $radius-lg;
 }
 
-.kicker {
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
   margin-bottom: $space-sm;
+}
+
+.kicker {
   color: $color-secondary;
   font-size: $font-size-label-sm;
   font-weight: $font-weight-medium;
@@ -29,14 +39,44 @@
   line-height: $line-height-label;
 }
 
+.chip {
+  display: inline-flex;
+  max-inline-size: 100%;
+  padding: $space-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.unissued {
+  background: $color-surface-container-low;
+  color: $color-secondary;
+}
+
+.awaiting {
+  background: $color-warning-container;
+  color: $color-on-warning-container;
+}
+
+.paid {
+  background: $color-success;
+  color: $color-on-success;
+}
+
+.statusDescription,
 .description {
   color: $color-on-surface;
   font-size: $font-size-body-md;
   line-height: $line-height-body-md;
 }
 
+.statusDescription {
+  margin-bottom: $space-sm;
+}
+
 .actions {
-  margin-top: $space-lg;
+  margin-top: $space-md;
 }
 
 .download,
@@ -76,8 +116,8 @@
 }
 
 .reason {
-  margin-top: $space-md;
-  padding: $space-md;
+  margin-top: $space-sm;
+  padding: $space-sm $space-md;
   background: $color-warning-container;
   border-radius: $radius-md;
   color: $color-on-warning-container;
@@ -93,7 +133,14 @@
 
 @media (min-width: $breakpoint-lg) {
   .card {
-    padding: $space-card-padding;
+    padding: $space-md;
+  }
+}
+
+@container (max-width: 420px) {
+  .download,
+  .downloadDisabled {
+    width: 100%;
   }
 }
 

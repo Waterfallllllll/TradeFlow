@@ -1,9 +1,10 @@
 @use "tokens" as *;
 
 .panel {
+  container-type: inline-size;
   min-inline-size: 0;
   margin-top: $space-xxl;
-  padding: $space-card-padding-sm;
+  padding: $space-md;
   background: $color-demo-surface;
   border: 2px dashed $color-pending;
   border-radius: $radius-lg;
@@ -28,7 +29,7 @@
 }
 
 .note {
-  margin-bottom: $space-lg;
+  margin-bottom: $space-md;
   color: $color-on-demo-surface;
   font-size: $font-size-body-sm;
   line-height: $line-height-body-sm;
@@ -41,7 +42,7 @@
 }
 
 .group + .group {
-  margin-top: $space-lg;
+  margin-top: $space-md;
 }
 
 .legend {
@@ -55,7 +56,7 @@
 
 .options {
   display: grid;
-  gap: $space-sm;
+  gap: $space-xs;
 }
 
 .option {
@@ -64,7 +65,7 @@
   gap: $space-sm;
   min-inline-size: 0;
   min-height: 44px;
-  padding: $space-sm $space-md;
+  padding: $space-xs $space-sm;
   background: rgb(255 255 255 / 55%);
   border: 1px solid transparent;
   border-radius: $radius-md;
@@ -102,18 +103,14 @@
   accent-color: $color-tertiary;
 }
 
-@media (min-width: $breakpoint-md) {
-  .panel {
-    padding: $space-card-padding-md;
-  }
-
+@container (min-width: 420px) {
   .options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: $breakpoint-lg) {
+@media (min-width: $breakpoint-md) {
   .panel {
-    padding: $space-card-padding;
+    padding: $space-md;
   }
 }

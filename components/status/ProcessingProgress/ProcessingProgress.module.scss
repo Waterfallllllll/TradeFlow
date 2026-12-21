@@ -1,11 +1,13 @@
 @use "tokens" as *;
 
 .section {
+  container-type: inline-size;
+  min-inline-size: 0;
   margin-top: $space-section-gap;
 }
 
 .heading {
-  margin-bottom: $space-md;
+  margin-bottom: $space-sm;
   color: $color-primary;
   font-size: $font-size-headline-sm;
   font-weight: $font-weight-semibold;
@@ -21,7 +23,7 @@
 }
 
 .current {
-  margin-bottom: $space-lg;
+  margin-bottom: $space-md;
   padding: $space-md;
   background: $color-info-container;
   border-radius: $radius-md;
@@ -76,8 +78,8 @@
   position: relative;
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
-  gap: $space-md;
-  padding-bottom: $space-lg;
+  gap: $space-sm;
+  padding-bottom: $space-md;
 }
 
 .step:last-child {
@@ -127,7 +129,7 @@
 
 .stepBody {
   min-width: 0;
-  padding: $space-sm $space-md;
+  padding: $space-xs $space-sm;
   border-radius: $radius-md;
 }
 
@@ -199,14 +201,10 @@
   .card {
     padding: $space-card-padding-md;
   }
-
-  .current {
-    padding: $space-lg;
-  }
 }
 
 @media (min-width: $breakpoint-lg) {
   .card {
-    padding: $space-card-padding;
+    padding: $space-md;
   }
 }

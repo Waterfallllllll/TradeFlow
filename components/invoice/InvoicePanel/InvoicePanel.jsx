@@ -1,10 +1,16 @@
 import styles from "./InvoicePanel.module.scss";
 
-export default function InvoicePanel({ invoice }) {
+export default function InvoicePanel({ invoice, payment }) {
   const canDownload = Boolean(invoice?.canDownload);
   const actionLabel = invoice?.actionLabel ?? "Скачать счёт";
   const reason = invoice?.reason ?? "";
   const reasonId = "invoice-unavailable-reason";
+  const tone = payment?.tone ?? "unissued";
+  const statusTitle = payment?.title ?? "Статус оплаты уточняется";
+  const invoiceDescription = invoice?.description ?? "";
+  const paymentDescription = payment?.description ?? "";
+  const showPaymentDescription =
+    Boolean(paymentDescription) && paymentDescription !== invoiceDescription;
 
   return (
     <section className={styles.section} aria-labelledby="invoice-heading">
@@ -13,8 +19,14 @@ export default function InvoicePanel({ invoice }) {
       </h2>
 
       <article className={styles.card}>
-        <p className={styles.kicker}>PDF-счёт</p>
-        <p className={styles.description}>{invoice?.description ?? ""}</p>
+        <div className={styles.header}>
+          <p className={styles.kicker}>Статус оплаты</p>
+          <p className={`${styles.chip} ${styles[tone]}`}>{statusTitle}</p>
+        </div>
+        {showPaymentDescription ? (
+          <p className={styles.statusDescription}>{paymentDescription}</p>
+        ) : null}
+        <p className={styles.description}>{invoiceDescription}</p>
 
         <div className={styles.actions}>
           {canDownload ? (

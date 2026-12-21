@@ -55,7 +55,6 @@ components/
     Requisites/
   status/
     ProcessingProgress/
-    PaymentStatus/
   items/
     ItemList/
     ItemRow/
@@ -359,6 +358,6 @@ flowchart TD
 | Список позиций | `components/items/ItemList` |
 | Отдельная позиция | `components/items/ItemRow` |
 | Итоговая сумма | `components/totals/OfferTotal` |
-| Счёт и оплата | `components/invoice/InvoicePanel` + `components/status/PaymentStatus` |
+| Счёт и оплата | `components/invoice/InvoicePanel` |
 | Панель демонстрации | `components/demo/DemoPanel` |
 | Моковые данные | `data/request.json`, `data/statuses.json` |
