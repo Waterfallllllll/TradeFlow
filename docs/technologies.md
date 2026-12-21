@@ -17,6 +17,7 @@
 | Статика | Папка `public/` | PDF-счёт и прочие файлы, доступные по URL |
 | Пакетный менеджер | npm | Установка зависимостей и скрипты запуска |
 | Тесты | Vitest, jsdom, Testing Library | Unit-, integration- и component-тесты кабинета |
+| CI | GitHub Actions | Lint и все виды тестов при пуше в любую ветку |
 | Хостинг | Render, Node.js Web Service | Production-сборка и запуск `next start` |
 
 Текущие версии в репозитории: Next.js `16.5.3`, React `19.3.1`, React DOM `19.3.1`.
@@ -151,6 +152,8 @@ npm run build
 ```
 
 `npm test` один раз запускает Vitest. Для наблюдения за изменениями есть `npm run test:watch`.
+
+При пуше в любую ветку GitHub Actions запускает `.github/workflows/ci.yml`: установку зависимостей, `npm run lint`, unit-, integration- и component-тесты.
 
 Для Render:
 

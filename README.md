@@ -172,6 +172,8 @@ PORT=3001 npm run start
 - `npm test` — unit-, integration- и component-тесты Vitest;
 - `npm run test:watch` — Vitest в режиме наблюдения.
 
+При пуше в любую ветку GitHub Actions выполняет workflow `.github/workflows/ci.yml`: линтинг и все виды тестов.
+
 ## Публикация на Render
 
 Приложение публикуется как Node.js Web Service. Статический сайт и `output: 'export'` не используются.

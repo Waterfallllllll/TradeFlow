@@ -520,3 +520,18 @@
 Проверки: `npm test` — 22 теста прошли, `npm run lint` и `npm run build` завершились успешно.
 
 Новые переменные окружения: не добавлялись.
+
+## 2026-12-21 — CI на GitHub Actions
+
+Добавлен workflow `.github/workflows/ci.yml`. Он срабатывает при пуше в любую ветку, ставит зависимости через `npm ci`, запускает `npm run lint`, затем отдельно unit-, integration- и component-тесты Vitest. Node.js в CI — линия 24, потому что Vitest 5 и jsdom 31 требуют её для текущего тестового стека.
+
+Изменённые файлы:
+
+- `.github/workflows/ci.yml` — pipeline линтинга и всех видов тестов.
+- `docs/technologies.md` — GitHub Actions в стеке и описание CI.
+- `README.md` — когда запускается workflow.
+- `docs/progress.md` — запись о выполненной задаче.
+
+Проверки: `npm run lint` завершился успешно; unit-тесты — 10, integration — 5, component — 7; `npm run build` завершился успешно. Сам workflow на GitHub заработает после пуша ветки.
+
+Новые переменные окружения: не добавлялись.
