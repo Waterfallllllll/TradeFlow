@@ -1,0 +1,27 @@
+---
+description: Целевой стек, запреты и команды запуска кабинета
+alwaysApply: false
+---
+
+# Стек
+
+Перед применением открой `docs/technologies.md`.
+
+Целевой стек приложения:
+
+- JavaScript без TypeScript
+- React
+- Next.js App Router
+- SCSS и CSS Modules (`.module.scss`)
+- JSON для моковых данных
+
+Не используй TypeScript, Tailwind CSS и тяжёлые UI-библиотеки в прикладном коде кабинета.
+
+Не создавай backend, базу данных, авторизацию, реальную оплату и интеграции с поставщиками.
+
+Команды:
+
+- `npm run dev`
+- `npm run build`
+- `npm run start`
+- `npm run lint`

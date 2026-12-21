@@ -36,3 +36,81 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+# Оглавление правил
+
+Правила проекта лежат в `.cursor/rules/`. Перед работой определи тип задачи и импортируй нужные файлы. Если задача смешанная, подключай все подходящие правила.
+
+## Всегда импортировать
+
+Эти правила нужны в любой задаче:
+
+- `.cursor/rules/project.mdc` — контекст кабинета и список документов
+- `.cursor/rules/sources.mdc` — обязательные источники архитектуры, дизайна и технологий
+- `.cursor/rules/git.mdc` — ветки, коммиты, запрет работы в `main`
+- `.cursor/rules/completion.mdc` — шаги после завершения задачи
+- `.cursor/rules/verification.mdc` — `lint` и `build`
+- `.cursor/rules/testing.mdc` — создание и запрет правки тестов
+
+## Импортировать по задаче
+
+### Технологии
+
+Импортируй `.cursor/rules/technologies.mdc` и открой `docs/technologies.md`, если задача про:
+
+- выбор или смену стека
+- зависимости, `package.json`, `next.config.js`, `jsconfig.json`
+- JavaScript, React, Next.js, SCSS, CSS Modules, JSON
+- запрет TypeScript, Tailwind и тяжёлых UI-библиотек
+
+### Архитектура
+
+Импортируй `.cursor/rules/architecture.mdc` и открой `docs/architecture.md`, если задача про:
+
+- папки, слои, маршруты и связи модулей
+- `app/`, `components/`, `lib/`, `data/`, `styles/`, `public/`
+- поток данных, `getRequest()`, расчёты и клиентское состояние
+- подготовку каркаса проекта
+
+### Дизайн
+
+Импортируй `.cursor/rules/design.mdc` и открой `docs/Design.md`, если задача про:
+
+- внешний вид, токены, SCSS, адаптив
+- тексты интерфейса, иерархию, состояния hover/focus/disabled
+- карточки, таблицу позиций, шапку, демо-панель
+
+### Бизнес-логика кабинета
+
+Импортируй `.cursor/rules/cabinet.mdc`, если задача про:
+
+- страницу заявки, статусы обработки и оплаты
+- товарные позиции, сумму `131 786 ₽`, ожидающую позицию
+- скачивание PDF-счёта и демо-панель состояний
+
+Вместе с этим правилом обычно нужны также `architecture.mdc` и `design.mdc`.
+
+### Публикация
+
+Импортируй `.cursor/rules/render.mdc`, если задача про:
+
+- production-сборку и запуск
+- Render, `PORT`, README с командами деплоя
+- доступность PDF после публикации
+
+### Документация
+
+Если задача только про документы в `docs/`:
+
+- для ТЗ достаточно `project.mdc` и `sources.mdc`
+- для архитектуры дополнительно импортируй `architecture.mdc`
+- для дизайна дополнительно импортируй `design.mdc`
+- для технологий дополнительно импортируй `technologies.mdc`
+- для плана работ открой `docs/plan.md` и `docs/technical-specification.md`
+
+## Как импортировать
+
+1. Прочитай это оглавление.
+2. Подключи все правила из блока «Всегда импортировать».
+3. По типу задачи подключи правила из блока «Импортировать по задаче».
+4. Если правило ссылается на `docs/architecture.md`, `docs/Design.md` или `docs/technologies.md`, открой этот файл до принятия решения.
