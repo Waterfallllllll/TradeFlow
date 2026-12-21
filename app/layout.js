@@ -2,7 +2,7 @@ import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.scss";
 
 const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-ibm-plex-sans",

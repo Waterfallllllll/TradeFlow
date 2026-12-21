@@ -8,6 +8,19 @@ const nextConfig = {
   sassOptions: {
     loadPaths: ["./styles"],
   },
+  async headers() {
+    return [
+      {
+        source: "/invoices/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

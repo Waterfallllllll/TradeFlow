@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Header from "@/components/layout/Header/Header";
 import RequestSummary from "@/components/request/RequestSummary/RequestSummary";
 import Requisites from "@/components/request/Requisites/Requisites";
@@ -15,12 +15,16 @@ import styles from "./RequestWorkspace.module.scss";
 export default function RequestWorkspace({ request, statuses }) {
   const [processingStage, setProcessingStage] = useState(request.processingStage);
   const [paymentStatus, setPaymentStatus] = useState(request.paymentStatus);
-  const view = getRequestView({
-    request,
-    statuses,
-    processingStage,
-    paymentStatus,
-  });
+  const view = useMemo(
+    () =>
+      getRequestView({
+        request,
+        statuses,
+        processingStage,
+        paymentStatus,
+      }),
+    [request, statuses, processingStage, paymentStatus],
+  );
 
   return (
     <div className={styles.shell}>
