@@ -13,6 +13,9 @@ export default function ItemRow({ item }) {
           <p className={`${styles.name} ${item.isPending ? styles.pendingOffer : ""}`}>
             {item.offeredName}
           </p>
+          {item.pendingStatus ? (
+            <p className={styles.pendingStatus}>{item.pendingStatus}</p>
+          ) : null}
         </div>
       </td>
       <td className={styles.meta} data-label="Количество">

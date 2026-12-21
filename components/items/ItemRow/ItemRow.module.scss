@@ -43,6 +43,18 @@
   color: $color-on-pending-container;
 }
 
+.pendingStatus {
+  display: inline-flex;
+  margin-top: $space-sm;
+  padding: $space-xs $space-sm;
+  background: $color-surface-container;
+  border-radius: $radius-full;
+  color: $color-on-pending-container;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
 .meta {
   color: $color-on-surface;
   font-size: $font-size-body-sm;

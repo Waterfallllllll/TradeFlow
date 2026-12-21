@@ -5,10 +5,16 @@ import Header from "@/components/layout/Header/Header";
 import RequestSummary from "@/components/request/RequestSummary/RequestSummary";
 import Requisites from "@/components/request/Requisites/Requisites";
 import ItemList from "@/components/items/ItemList/ItemList";
+import OfferTotal from "@/components/totals/OfferTotal/OfferTotal";
 import ProcessingProgress from "@/components/status/ProcessingProgress/ProcessingProgress";
 import PaymentStatus from "@/components/status/PaymentStatus/PaymentStatus";
 import { calculateRequestTotals } from "@/lib/calculations";
-import { formatDate, formatMatchedCount, formatMoney } from "@/lib/format";
+import {
+  formatDate,
+  formatMatchedCount,
+  formatMoney,
+  formatPendingCount,
+} from "@/lib/format";
 import { getProcessingStage } from "@/lib/getStatuses";
 import { getItemRows } from "@/lib/items";
 import { getPaymentStatusView } from "@/lib/payment";
@@ -46,6 +52,15 @@ export default function RequestWorkspace({ request, statuses }) {
         <Requisites buyer={request.buyer} payer={request.payer} />
         <ProcessingProgress progress={progress} />
         <ItemList items={itemRows} />
+        <OfferTotal
+          totalLabel={formatMoney(totals.preliminaryTotal)}
+          matchedCountLabel={formatMatchedCount(
+            totals.matchedCount,
+            totals.totalCount,
+          )}
+          pendingCountLabel={formatPendingCount(totals.pendingCount)}
+          isPreliminary={totals.isPreliminary}
+        />
         <PaymentStatus payment={payment} />
       </main>
     </div>
