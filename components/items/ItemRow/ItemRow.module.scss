@@ -1,0 +1,102 @@
+@use "tokens" as *;
+
+.row {
+  background: $color-surface-container;
+}
+
+.pending {
+  background: $color-pending-container;
+}
+
+.names,
+.meta {
+  padding: $space-md;
+  border-bottom: 1px solid $color-outline;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.pair + .pair {
+  margin-top: $space-md;
+  padding-top: $space-md;
+  border-top: 1px solid $color-outline;
+}
+
+.label {
+  margin-bottom: $space-xs;
+  color: $color-secondary;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-label-sm;
+  line-height: $line-height-label;
+}
+
+.name {
+  color: $color-on-surface;
+  font-size: $font-size-body-md;
+  line-height: $line-height-body-md;
+}
+
+.pending .name,
+.pending .meta,
+.pendingOffer {
+  color: $color-on-pending-container;
+}
+
+.meta {
+  color: $color-on-surface;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+  white-space: normal;
+}
+
+.total {
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: #{$breakpoint-lg - 1px}) {
+  .row {
+    display: block;
+    margin-bottom: $space-md;
+    border: 1px solid $color-outline;
+    border-radius: $radius-lg;
+    overflow: hidden;
+  }
+
+  .pending {
+    border-color: $color-pending;
+  }
+
+  .names,
+  .meta {
+    display: block;
+    border-bottom: 0;
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-md;
+    padding-top: 0;
+  }
+
+  .meta::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    color: $color-secondary;
+    font-size: $font-size-label-sm;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-label;
+  }
+
+  .pending .meta::before {
+    color: $color-on-pending-container;
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .names {
+    width: 42%;
+  }
+}

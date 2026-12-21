@@ -4,11 +4,13 @@ import { useState } from "react";
 import Header from "@/components/layout/Header/Header";
 import RequestSummary from "@/components/request/RequestSummary/RequestSummary";
 import Requisites from "@/components/request/Requisites/Requisites";
+import ItemList from "@/components/items/ItemList/ItemList";
 import ProcessingProgress from "@/components/status/ProcessingProgress/ProcessingProgress";
 import PaymentStatus from "@/components/status/PaymentStatus/PaymentStatus";
 import { calculateRequestTotals } from "@/lib/calculations";
 import { formatDate, formatMatchedCount, formatMoney } from "@/lib/format";
 import { getProcessingStage } from "@/lib/getStatuses";
+import { getItemRows } from "@/lib/items";
 import { getPaymentStatusView } from "@/lib/payment";
 import { getProcessingProgress } from "@/lib/processing";
 import styles from "./RequestWorkspace.module.scss";
@@ -23,6 +25,7 @@ export default function RequestWorkspace({ request, statuses }) {
     processingStage,
   );
   const payment = getPaymentStatusView(statuses.paymentStatuses, paymentStatus);
+  const itemRows = getItemRows(request.items);
 
   return (
     <div className={styles.shell}>
@@ -42,6 +45,7 @@ export default function RequestWorkspace({ request, statuses }) {
         />
         <Requisites buyer={request.buyer} payer={request.payer} />
         <ProcessingProgress progress={progress} />
+        <ItemList items={itemRows} />
         <PaymentStatus payment={payment} />
       </main>
     </div>

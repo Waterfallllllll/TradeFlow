@@ -1,0 +1,76 @@
+@use "tokens" as *;
+
+.section {
+  margin-top: $space-section-gap;
+}
+
+.heading {
+  margin-bottom: $space-md;
+  color: $color-primary;
+  font-size: $font-size-headline-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-headline-sm;
+}
+
+.empty {
+  padding: $space-md;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-lg;
+  color: $color-secondary;
+}
+
+.wrapper {
+  max-inline-size: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-lg;
+}
+
+.caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.head th {
+  padding: 12px $space-md;
+  background: $color-surface-container-low;
+  color: $color-secondary;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+  text-align: left;
+}
+
+@media (max-width: #{$breakpoint-lg - 1px}) {
+  .table,
+  .table tbody {
+    display: block;
+    background: transparent;
+    border: 0;
+  }
+
+  .head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
