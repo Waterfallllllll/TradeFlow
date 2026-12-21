@@ -1,0 +1,80 @@
+@use "tokens" as *;
+
+.section {
+  margin-top: $space-section-gap;
+}
+
+.heading {
+  margin-bottom: $space-md;
+  color: $color-primary;
+  font-size: $font-size-headline-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-headline-sm;
+}
+
+.card {
+  padding: $space-md;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-lg;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  margin-bottom: $space-md;
+}
+
+.kicker {
+  color: $color-secondary;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-label-sm;
+  line-height: $line-height-label;
+}
+
+.chip {
+  display: inline-flex;
+  padding: $space-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.unissued {
+  background: $color-surface-container-low;
+  color: $color-secondary;
+}
+
+.awaiting {
+  background: $color-warning-container;
+  color: $color-on-warning-container;
+}
+
+.paid {
+  background: $color-success;
+  color: $color-on-success;
+}
+
+.description {
+  color: $color-on-surface;
+  font-size: $font-size-body-md;
+  line-height: $line-height-body-md;
+}
+
+.note {
+  margin-top: $space-sm;
+  color: $color-secondary;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+@media (min-width: $breakpoint-md) {
+  .card {
+    padding: $space-card-padding;
+  }
+}

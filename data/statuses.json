@@ -39,15 +39,18 @@
   "paymentStatuses": [
     {
       "id": "invoice_not_issued",
-      "title": "Счёт не выставлен"
+      "title": "Счёт не выставлен",
+      "description": "Счёт по этой заявке ещё не сформирован."
     },
     {
       "id": "awaiting_payment",
-      "title": "Ожидает оплаты"
+      "title": "Ожидает оплаты",
+      "description": "Счёт выставлен и ожидает оплаты."
     },
     {
       "id": "paid",
-      "title": "Оплачен"
+      "title": "Оплачен",
+      "description": "Счёт оплачен."
     }
   ]
 }
