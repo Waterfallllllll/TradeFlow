@@ -13,7 +13,8 @@
 }
 
 .card {
-  padding: $space-md;
+  min-inline-size: 0;
+  padding: $space-card-padding-sm;
   background: $color-surface-container;
   border: 1px solid $color-outline;
   border-radius: $radius-lg;
@@ -38,6 +39,7 @@
 
 .chip {
   display: inline-flex;
+  max-inline-size: 100%;
   padding: $space-sm;
   border-radius: $radius-full;
   font-size: $font-size-label-sm;
@@ -74,6 +76,12 @@
 }
 
 @media (min-width: $breakpoint-md) {
+  .card {
+    padding: $space-card-padding-md;
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
   .card {
     padding: $space-card-padding;
   }

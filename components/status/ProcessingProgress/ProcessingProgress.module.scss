@@ -13,7 +13,8 @@
 }
 
 .card {
-  padding: $space-md;
+  min-inline-size: 0;
+  padding: $space-card-padding-sm;
   background: $color-surface-container;
   border: 1px solid $color-outline;
   border-radius: $radius-lg;
@@ -196,10 +197,16 @@
 
 @media (min-width: $breakpoint-md) {
   .card {
-    padding: $space-card-padding;
+    padding: $space-card-padding-md;
   }
 
   .current {
     padding: $space-lg;
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .card {
+    padding: $space-card-padding;
   }
 }

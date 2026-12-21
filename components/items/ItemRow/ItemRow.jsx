@@ -19,16 +19,16 @@ export default function ItemRow({ item }) {
         </div>
       </td>
       <td className={styles.meta} data-label="Количество">
-        {item.quantityLabel}
+        <span className={styles.metaValue}>{item.quantityLabel}</span>
       </td>
       <td className={styles.meta} data-label="Цена">
-        {item.unitPriceLabel}
+        <span className={styles.metaValue}>{item.unitPriceLabel}</span>
       </td>
       <td className={`${styles.meta} ${styles.total}`} data-label="Сумма">
-        {item.lineTotalLabel}
+        <span className={styles.metaValue}>{item.lineTotalLabel}</span>
       </td>
       <td className={styles.meta} data-label="Срок отгрузки">
-        {item.shipByLabel}
+        <span className={styles.metaValue}>{item.shipByLabel}</span>
       </td>
     </tr>
   );

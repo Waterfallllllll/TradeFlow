@@ -1,8 +1,9 @@
 @use "tokens" as *;
 
 .panel {
+  min-inline-size: 0;
   margin-top: $space-xxl;
-  padding: $space-md;
+  padding: $space-card-padding-sm;
   background: $color-demo-surface;
   border: 2px dashed $color-pending;
   border-radius: $radius-lg;
@@ -61,6 +62,7 @@
   display: flex;
   align-items: center;
   gap: $space-sm;
+  min-inline-size: 0;
   min-height: 44px;
   padding: $space-sm $space-md;
   background: rgb(255 255 255 / 55%);
@@ -70,6 +72,7 @@
   font-size: $font-size-body-sm;
   line-height: $line-height-body-sm;
   cursor: pointer;
+  overflow-wrap: break-word;
   transition:
     background-color $motion-state-change-duration $motion-state-change-timing,
     border-color $motion-state-change-duration $motion-state-change-timing;
@@ -101,10 +104,16 @@
 
 @media (min-width: $breakpoint-md) {
   .panel {
-    padding: $space-card-padding;
+    padding: $space-card-padding-md;
   }
 
   .options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .panel {
+    padding: $space-card-padding;
   }
 }

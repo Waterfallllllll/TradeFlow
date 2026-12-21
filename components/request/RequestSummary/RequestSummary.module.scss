@@ -2,7 +2,8 @@
 
 .card {
   container-type: inline-size;
-  padding: $space-md;
+  min-inline-size: 0;
+  padding: $space-card-padding-sm;
   background: $color-surface-container;
   border: 1px solid $color-outline;
   border-radius: $radius-lg;
@@ -71,6 +72,7 @@
 
 .stage {
   display: inline-flex;
+  max-inline-size: 100%;
   padding: $space-sm;
   background: $color-info-container;
   border-radius: $radius-full;
@@ -78,6 +80,7 @@
   font-size: $font-size-label-sm;
   font-weight: $font-weight-medium;
   line-height: $line-height-label;
+  overflow-wrap: break-word;
 }
 
 .totalLabel {
@@ -111,7 +114,7 @@
 
 @media (min-width: $breakpoint-md) {
   .card {
-    padding: $space-card-padding;
+    padding: $space-card-padding-md;
   }
 
   .title {
@@ -120,5 +123,11 @@
 
   .total {
     font-size: $font-size-money-lg;
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .card {
+    padding: $space-card-padding;
   }
 }

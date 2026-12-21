@@ -71,6 +71,8 @@ $space-lg: 24px;
 $space-xl: 32px;
 $space-xxl: 48px;
 $space-card-padding: 24px;
+$space-card-padding-md: 20px;
+$space-card-padding-sm: 16px;
 $space-section-gap: 24px;
 $space-screen-sm-margin: 16px;
 $space-screen-md-margin: 24px;
@@ -93,7 +95,8 @@ $motion-surface-enter-timing: cubic-bezier(0.2, 0, 0, 1);
 $motion-surface-exit-duration: 140ms;
 $motion-surface-exit-timing: cubic-bezier(0.3, 0, 1, 1);
 
-// Breakpoints for later adaptive layout
+// Breakpoints: телефон, планшет, ноутбук, монитор
+$breakpoint-sm: 480px;
 $breakpoint-md: 768px;
 $breakpoint-lg: 1024px;
 $breakpoint-xl: 1280px;

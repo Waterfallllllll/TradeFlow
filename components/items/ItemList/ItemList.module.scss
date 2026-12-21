@@ -2,6 +2,7 @@
 
 .section {
   margin-top: $space-section-gap;
+  min-inline-size: 0;
 }
 
 .heading {
@@ -21,11 +22,14 @@
 }
 
 .wrapper {
+  container-type: inline-size;
   max-inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .table {
   width: 100%;
+  max-inline-size: 100%;
   border-collapse: collapse;
   background: $color-surface-container;
   border: 1px solid $color-outline;
@@ -52,25 +56,68 @@
   font-weight: $font-weight-medium;
   line-height: $line-height-label;
   text-align: left;
+  overflow-wrap: break-word;
+}
+
+.head th:nth-child(1) {
+  width: 40%;
+}
+
+.head th:nth-child(2) {
+  width: 12%;
+}
+
+.head th:nth-child(3),
+.head th:nth-child(4) {
+  width: 14%;
+}
+
+.head th:nth-child(5) {
+  width: 20%;
+}
+
+@media (min-width: $breakpoint-lg) {
+  .table {
+    table-layout: fixed;
+  }
 }
 
 @media (max-width: #{$breakpoint-lg - 1px}) {
   .table,
-  .table tbody {
+  .table tbody,
+  .table tr {
     display: block;
+    width: 100%;
+    max-inline-size: 100%;
+  }
+
+  .table,
+  .table tbody {
     background: transparent;
     border: 0;
   }
 
   .head {
     position: absolute;
+    inset-inline-start: 0;
     width: 1px;
     height: 1px;
     padding: 0;
     margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
+    border: 0;
+  }
+
+  .head tr,
+  .head th {
+    display: block;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
     border: 0;
   }
 }

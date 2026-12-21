@@ -20,7 +20,8 @@
 
 .card {
   container-type: inline-size;
-  padding: $space-md;
+  min-inline-size: 0;
+  padding: $space-card-padding-sm;
   background: $color-surface-container;
   border: 1px solid $color-outline;
   border-radius: $radius-lg;
@@ -70,6 +71,7 @@
   font-size: $font-size-body-lg;
   font-weight: $font-weight-semibold;
   line-height: $line-height-body-lg;
+  overflow-wrap: break-word;
 }
 
 .inn {
@@ -140,6 +142,7 @@
   color: $color-on-surface;
   font-size: $font-size-body-sm;
   line-height: $line-height-body-sm;
+  overflow-wrap: break-word;
 }
 
 @media (min-width: $breakpoint-md) {
@@ -147,6 +150,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .card {
+    padding: $space-card-padding-md;
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
   .card {
     padding: $space-card-padding;
   }

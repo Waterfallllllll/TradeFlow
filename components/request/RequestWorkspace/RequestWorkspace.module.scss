@@ -1,19 +1,22 @@
 @use "tokens" as *;
 
 .shell {
-  min-height: 100%;
+  min-height: 100dvh;
+  min-inline-size: 0;
 }
 
 .main {
   box-sizing: border-box;
   width: min(100%, $layout-max-width);
+  max-inline-size: 100%;
+  min-inline-size: 0;
   margin: 0 auto;
-  padding: $space-lg $space-screen-sm-margin $space-xxl;
+  padding: $space-md $space-screen-sm-margin $space-xxl;
 }
 
 @media (min-width: $breakpoint-md) {
   .main {
-    padding-inline: $space-screen-md-margin;
+    padding: $space-lg $space-screen-md-margin $space-xxl;
   }
 }
 

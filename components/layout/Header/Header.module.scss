@@ -13,9 +13,16 @@
   justify-content: space-between;
   gap: $space-sm;
   width: min(100%, $layout-max-width);
+  max-inline-size: 100%;
+  min-inline-size: 0;
   min-height: 64px;
   margin: 0 auto;
   padding: $space-md $space-screen-sm-margin;
+}
+
+.brand,
+.caption {
+  min-inline-size: 0;
 }
 
 .brand {
