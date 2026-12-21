@@ -8,14 +8,6 @@ const nextConfig = {
   sassOptions: {
     loadPaths: ["./styles"],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 module.exports = nextConfig;

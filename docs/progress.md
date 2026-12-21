@@ -114,3 +114,23 @@
 - `docs/progress.md` — запись о выполненной задаче
 
 Новые переменные окружения: не добавлялись.
+
+## 2026-12-21 — Перевод на JavaScript, SCSS и CSS Modules
+
+Приложение переведено с шаблона TypeScript и Tailwind на целевой стек: JavaScript, SCSS и CSS Modules. Tailwind убран из интерфейса и конфигурации сборки.
+
+Изменённые файлы:
+
+- `app/layout.js` — корневой layout на JavaScript: язык `ru`, шрифт IBM Plex Sans, metadata кабинета.
+- `app/page.js`, `app/page.module.scss` — стартовая страница на JavaScript с изолированными стилями CSS Modules.
+- `app/globals.scss` — базовые стили страницы, фон, типографика и запрет горизонтальной прокрутки.
+- `styles/_tokens.scss` — токены цвета, типографики, отступов, скруглений и движения из `docs/Design.md`.
+- `app/layout.tsx`, `app/page.tsx`, `app/globals.css`, `styles/.gitkeep` — удалены файлы шаблона Tailwind/TypeScript.
+- `next.config.js` — убрана конфигурация Tailwind Turbopack, сохранены Sass `loadPaths`.
+- `eslint.config.mjs` — lint без TypeScript-конфига шаблона.
+- `package.json`, `package-lock.json` — удалены `tailwindcss` и `@tailwindcss/turbopack`.
+- `docs/progress.md` — запись о выполненной задаче.
+
+Проверки: `npm run lint` и `npm run build` завершились успешно. Страница открывается на `http://localhost:3000`, стили применяются через CSS Modules, в консоли браузера ошибок нет.
+
+Новые переменные окружения: не добавлялись.

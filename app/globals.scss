@@ -1,0 +1,86 @@
+@use "tokens" as *;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-on-primary: #{$color-on-primary};
+  --color-secondary: #{$color-secondary};
+  --color-on-secondary: #{$color-on-secondary};
+  --color-tertiary: #{$color-tertiary};
+  --color-on-tertiary: #{$color-on-tertiary};
+  --color-tertiary-hover: #{$color-tertiary-hover};
+  --color-neutral: #{$color-neutral};
+  --color-surface: #{$color-surface};
+  --color-on-surface: #{$color-on-surface};
+  --color-surface-container: #{$color-surface-container};
+  --color-surface-container-low: #{$color-surface-container-low};
+  --color-outline: #{$color-outline};
+  --color-error: #{$color-error};
+  --color-on-error: #{$color-on-error};
+  --color-success: #{$color-success};
+  --color-on-success: #{$color-on-success};
+  --color-success-container: #{$color-success-container};
+  --color-on-success-container: #{$color-on-success-container};
+  --color-warning: #{$color-warning};
+  --color-warning-container: #{$color-warning-container};
+  --color-on-warning-container: #{$color-on-warning-container};
+  --color-info-container: #{$color-info-container};
+  --color-on-info-container: #{$color-on-info-container};
+  --color-pending: #{$color-pending};
+  --color-pending-container: #{$color-pending-container};
+  --color-on-pending-container: #{$color-on-pending-container};
+  --color-demo-surface: #{$color-demo-surface};
+  --color-on-demo-surface: #{$color-on-demo-surface};
+  --color-focus: #{$color-focus};
+  --font-sans: #{$font-family-sans};
+  --layout-max-width: #{$layout-max-width};
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  background: $color-surface;
+  color: $color-on-surface;
+  font-family: $font-family-sans;
+  font-size: $font-size-body-md;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body-md;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid $color-focus;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
