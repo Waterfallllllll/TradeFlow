@@ -1,0 +1,153 @@
+@use "tokens" as *;
+
+.section {
+  margin-top: $space-section-gap;
+}
+
+.heading {
+  margin-bottom: $space-md;
+  color: $color-primary;
+  font-size: $font-size-headline-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-headline-sm;
+}
+
+.grid,
+.single {
+  display: grid;
+  gap: $space-md;
+}
+
+.card {
+  container-type: inline-size;
+  padding: $space-md;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-lg;
+}
+
+.buyer {
+  border-inline-start: 4px solid $color-primary;
+}
+
+.payer {
+  border-inline-start: 4px solid $color-tertiary;
+}
+
+.cardHeader {
+  display: grid;
+  gap: $space-sm;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.role {
+  padding: $space-sm;
+  background: $color-surface-container-low;
+  border-radius: $radius-full;
+  color: $color-secondary;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.buyer .role {
+  background: $color-info-container;
+  color: $color-on-info-container;
+}
+
+.payer .role {
+  background: $color-surface-container-low;
+  color: $color-primary;
+}
+
+.name {
+  color: $color-on-surface;
+  font-size: $font-size-body-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-body-lg;
+}
+
+.inn {
+  color: $color-secondary;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+.details {
+  margin-top: $space-md;
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-md;
+  color: $color-primary;
+  font-size: $font-size-label-md;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    background-color $motion-state-change-duration $motion-state-change-timing,
+    color $motion-state-change-duration $motion-state-change-timing;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  background: $color-info-container;
+  color: $color-on-info-container;
+}
+
+.hideLabel {
+  display: none;
+}
+
+.details[open] .showLabel {
+  display: none;
+}
+
+.details[open] .hideLabel {
+  display: inline;
+}
+
+.detailList {
+  display: grid;
+  gap: $space-sm;
+  margin: $space-md 0 0;
+}
+
+.detailItem dt {
+  margin-bottom: $space-xs;
+  color: $color-secondary;
+  font-size: $font-size-caption;
+  line-height: $line-height-caption;
+}
+
+.detailItem dd {
+  margin: 0;
+  color: $color-on-surface;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+@media (min-width: $breakpoint-md) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: $space-card-padding;
+  }
+}

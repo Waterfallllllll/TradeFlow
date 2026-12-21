@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "@/components/layout/Header/Header";
 import RequestSummary from "@/components/request/RequestSummary/RequestSummary";
+import Requisites from "@/components/request/Requisites/Requisites";
 import { calculateRequestTotals } from "@/lib/calculations";
 import { formatDate, formatMatchedCount, formatMoney } from "@/lib/format";
 import { getProcessingStage } from "@/lib/getStatuses";
@@ -29,6 +30,7 @@ export default function RequestWorkspace({ request, statuses }) {
           isPreliminary={totals.isPreliminary}
           isDemo={Boolean(request.isDemo)}
         />
+        <Requisites buyer={request.buyer} payer={request.payer} />
       </main>
     </div>
   );
