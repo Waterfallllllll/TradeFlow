@@ -6,6 +6,7 @@ import RequestSummary from "@/components/request/RequestSummary/RequestSummary";
 import Requisites from "@/components/request/Requisites/Requisites";
 import ItemList from "@/components/items/ItemList/ItemList";
 import OfferTotal from "@/components/totals/OfferTotal/OfferTotal";
+import InvoicePanel from "@/components/invoice/InvoicePanel/InvoicePanel";
 import ProcessingProgress from "@/components/status/ProcessingProgress/ProcessingProgress";
 import PaymentStatus from "@/components/status/PaymentStatus/PaymentStatus";
 import { calculateRequestTotals } from "@/lib/calculations";
@@ -16,6 +17,7 @@ import {
   formatPendingCount,
 } from "@/lib/format";
 import { getProcessingStage } from "@/lib/getStatuses";
+import { getInvoiceView } from "@/lib/invoice";
 import { getItemRows } from "@/lib/items";
 import { getPaymentStatusView } from "@/lib/payment";
 import { getProcessingProgress } from "@/lib/processing";
@@ -31,6 +33,7 @@ export default function RequestWorkspace({ request, statuses }) {
     processingStage,
   );
   const payment = getPaymentStatusView(statuses.paymentStatuses, paymentStatus);
+  const invoice = getInvoiceView(request.invoice, paymentStatus);
   const itemRows = getItemRows(request.items);
 
   return (
@@ -61,6 +64,7 @@ export default function RequestWorkspace({ request, statuses }) {
           pendingCountLabel={formatPendingCount(totals.pendingCount)}
           isPreliminary={totals.isPreliminary}
         />
+        <InvoicePanel invoice={invoice} />
         <PaymentStatus payment={payment} />
       </main>
     </div>

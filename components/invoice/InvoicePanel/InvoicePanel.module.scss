@@ -1,0 +1,98 @@
+@use "tokens" as *;
+
+.section {
+  margin-top: $space-section-gap;
+}
+
+.heading {
+  margin-bottom: $space-md;
+  color: $color-primary;
+  font-size: $font-size-headline-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-headline-sm;
+}
+
+.card {
+  padding: $space-md;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-lg;
+}
+
+.kicker {
+  margin-bottom: $space-sm;
+  color: $color-secondary;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-label-sm;
+  line-height: $line-height-label;
+}
+
+.description {
+  color: $color-on-surface;
+  font-size: $font-size-body-md;
+  line-height: $line-height-body-md;
+}
+
+.actions {
+  margin-top: $space-lg;
+}
+
+.download,
+.downloadDisabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px;
+  border: 0;
+  border-radius: $radius-md;
+  font-size: $font-size-label-lg;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+  text-decoration: none;
+}
+
+.download {
+  background: $color-tertiary;
+  color: $color-on-tertiary;
+  cursor: pointer;
+  transition:
+    background-color $motion-state-change-duration $motion-state-change-timing,
+    color $motion-state-change-duration $motion-state-change-timing;
+}
+
+.download:hover {
+  background: $color-tertiary-hover;
+  color: $color-on-tertiary;
+}
+
+.downloadDisabled {
+  background: $color-surface-container-low;
+  color: $color-secondary;
+  cursor: not-allowed;
+}
+
+.reason {
+  margin-top: $space-md;
+  padding: $space-md;
+  background: $color-warning-container;
+  border-radius: $radius-md;
+  color: $color-on-warning-container;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+@media (min-width: $breakpoint-md) {
+  .card {
+    padding: $space-card-padding;
+  }
+}
+
+@media (max-width: #{$breakpoint-md - 1px}) {
+  .download,
+  .downloadDisabled {
+    width: 100%;
+  }
+}
