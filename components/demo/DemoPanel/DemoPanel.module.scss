@@ -1,0 +1,110 @@
+@use "tokens" as *;
+
+.panel {
+  margin-top: $space-xxl;
+  padding: $space-md;
+  background: $color-demo-surface;
+  border: 2px dashed $color-pending;
+  border-radius: $radius-lg;
+  color: $color-on-demo-surface;
+}
+
+.label {
+  margin-bottom: $space-sm;
+  color: $color-pending;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-label-sm;
+  line-height: $line-height-label;
+}
+
+.heading {
+  margin-bottom: $space-sm;
+  color: $color-on-demo-surface;
+  font-size: $font-size-headline-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-headline-sm;
+}
+
+.note {
+  margin-bottom: $space-lg;
+  color: $color-on-demo-surface;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group + .group {
+  margin-top: $space-lg;
+}
+
+.legend {
+  margin-bottom: $space-sm;
+  padding: 0;
+  color: $color-on-demo-surface;
+  font-size: $font-size-label-md;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.options {
+  display: grid;
+  gap: $space-sm;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  min-height: 44px;
+  padding: $space-sm $space-md;
+  background: rgb(255 255 255 / 55%);
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  color: $color-on-demo-surface;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+  cursor: pointer;
+  transition:
+    background-color $motion-state-change-duration $motion-state-change-timing,
+    border-color $motion-state-change-duration $motion-state-change-timing;
+}
+
+.option:hover {
+  background: #fff;
+  border-color: $color-pending;
+}
+
+.option:has(.input:focus-visible) {
+  outline: 2px solid $color-focus;
+  outline-offset: 2px;
+}
+
+.option:has(.input:checked) {
+  background: #fff;
+  border-color: $color-pending;
+  font-weight: $font-weight-medium;
+}
+
+.input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: $color-tertiary;
+}
+
+@media (min-width: $breakpoint-md) {
+  .panel {
+    padding: $space-card-padding;
+  }
+
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

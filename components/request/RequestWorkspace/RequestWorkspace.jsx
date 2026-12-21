@@ -9,6 +9,7 @@ import OfferTotal from "@/components/totals/OfferTotal/OfferTotal";
 import InvoicePanel from "@/components/invoice/InvoicePanel/InvoicePanel";
 import ProcessingProgress from "@/components/status/ProcessingProgress/ProcessingProgress";
 import PaymentStatus from "@/components/status/PaymentStatus/PaymentStatus";
+import DemoPanel from "@/components/demo/DemoPanel/DemoPanel";
 import { calculateRequestTotals } from "@/lib/calculations";
 import {
   formatDate,
@@ -24,8 +25,8 @@ import { getProcessingProgress } from "@/lib/processing";
 import styles from "./RequestWorkspace.module.scss";
 
 export default function RequestWorkspace({ request, statuses }) {
-  const [processingStage] = useState(request.processingStage);
-  const [paymentStatus] = useState(request.paymentStatus);
+  const [processingStage, setProcessingStage] = useState(request.processingStage);
+  const [paymentStatus, setPaymentStatus] = useState(request.paymentStatus);
   const totals = calculateRequestTotals(request.items);
   const stage = getProcessingStage(statuses, processingStage);
   const progress = getProcessingProgress(
@@ -66,6 +67,14 @@ export default function RequestWorkspace({ request, statuses }) {
         />
         <InvoicePanel invoice={invoice} />
         <PaymentStatus payment={payment} />
+        <DemoPanel
+          processingStages={statuses.processingStages}
+          paymentStatuses={statuses.paymentStatuses}
+          processingStage={processingStage}
+          paymentStatus={paymentStatus}
+          onProcessingStageChange={setProcessingStage}
+          onPaymentStatusChange={setPaymentStatus}
+        />
       </main>
     </div>
   );
