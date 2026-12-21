@@ -1,0 +1,205 @@
+@use "tokens" as *;
+
+.section {
+  margin-top: $space-section-gap;
+}
+
+.heading {
+  margin-bottom: $space-md;
+  color: $color-primary;
+  font-size: $font-size-headline-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-headline-sm;
+}
+
+.card {
+  padding: $space-md;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-lg;
+}
+
+.current {
+  margin-bottom: $space-lg;
+  padding: $space-md;
+  background: $color-info-container;
+  border-radius: $radius-md;
+}
+
+.currentKicker {
+  margin-bottom: $space-xs;
+  color: $color-on-info-container;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-label-sm;
+  line-height: $line-height-label;
+}
+
+.currentTitle {
+  margin-bottom: $space-sm;
+  color: $color-on-info-container;
+  font-size: $font-size-body-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-body-lg;
+}
+
+.currentSummary,
+.buyerAction,
+.nextStage,
+.fallback {
+  color: $color-on-surface;
+  font-size: $font-size-body-md;
+  line-height: $line-height-body-md;
+}
+
+.buyerAction,
+.nextStage {
+  margin-top: $space-sm;
+}
+
+.nextStage {
+  color: $color-secondary;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: $space-md;
+  padding-bottom: $space-lg;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 15px;
+  width: 2px;
+  height: calc(100% - 32px);
+  background: $color-surface-container-low;
+}
+
+.done:not(:last-child)::before {
+  background: $color-success-container;
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+}
+
+.markerDone {
+  background: $color-success;
+  color: $color-on-success;
+}
+
+.markerCurrent {
+  background: $color-primary;
+  color: $color-on-primary;
+}
+
+.markerPending {
+  background: $color-surface-container-low;
+  color: $color-secondary;
+}
+
+.stepBody {
+  min-width: 0;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+}
+
+.step.current .stepBody {
+  background: $color-info-container;
+}
+
+.stepHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: $space-xs;
+}
+
+.stepTitle {
+  color: $color-on-surface;
+  font-size: $font-size-body-md;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-body-md;
+}
+
+.pending .stepTitle,
+.pending .stepDescription,
+.pending .stepNext {
+  color: $color-secondary;
+}
+
+.chip {
+  display: inline-flex;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.chip_done {
+  background: $color-success-container;
+  color: $color-on-success-container;
+}
+
+.chip_current {
+  background: $color-info-container;
+  color: $color-on-info-container;
+}
+
+.chip_pending {
+  background: $color-surface-container-low;
+  color: $color-secondary;
+}
+
+.step.current .chip_current {
+  background: $color-surface-container;
+}
+
+.stepDescription,
+.stepNext {
+  color: $color-secondary;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+.stepNext {
+  margin-top: $space-xs;
+}
+
+@media (min-width: $breakpoint-md) {
+  .card {
+    padding: $space-card-padding;
+  }
+
+  .current {
+    padding: $space-lg;
+  }
+}
