@@ -1,16 +1,10 @@
-import styles from "./page.module.scss";
+import RequestWorkspace from "@/components/request/RequestWorkspace/RequestWorkspace";
+import { getRequest } from "@/lib/getRequest";
+import { getStatuses } from "@/lib/getStatuses";
 
-export default function HomePage() {
-  return (
-    <main className={styles.page}>
-      <section className={styles.card}>
-        <p className={styles.kicker}>Личный кабинет</p>
-        <h1 className={styles.title}>Заявка клиента</h1>
-        <p className={styles.lead}>
-          Каркас приложения переведён на JavaScript, SCSS и CSS Modules. Дальше
-          на этой странице появятся шапка, статусы, позиции и счёт.
-        </p>
-      </section>
-    </main>
-  );
+export default async function HomePage() {
+  const request = await getRequest();
+  const statuses = await getStatuses();
+
+  return <RequestWorkspace request={request} statuses={statuses} />;
 }

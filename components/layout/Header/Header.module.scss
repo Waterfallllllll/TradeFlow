@@ -1,0 +1,43 @@
+@use "tokens" as *;
+
+.header {
+  background: $color-primary;
+  color: $color-on-primary;
+}
+
+.inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  width: min(100%, $layout-max-width);
+  min-height: 64px;
+  margin: 0 auto;
+  padding: $space-md $space-screen-sm-margin;
+}
+
+.brand {
+  font-size: $font-size-headline-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-headline-sm;
+}
+
+.caption {
+  color: $color-on-primary;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+@media (min-width: $breakpoint-md) {
+  .inner {
+    padding-inline: $space-screen-md-margin;
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .inner {
+    padding-inline: $space-screen-lg-margin;
+  }
+}

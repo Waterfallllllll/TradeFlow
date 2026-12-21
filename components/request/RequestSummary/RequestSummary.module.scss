@@ -1,0 +1,124 @@
+@use "tokens" as *;
+
+.card {
+  container-type: inline-size;
+  padding: $space-md;
+  background: $color-surface-container;
+  border: 1px solid $color-outline;
+  border-radius: $radius-lg;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-sm;
+  margin-bottom: $space-lg;
+}
+
+.kicker {
+  margin-bottom: $space-xs;
+  color: $color-secondary;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-label-sm;
+  line-height: $line-height-label;
+}
+
+.title {
+  color: $color-primary;
+  font-size: $font-size-headline-lg-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-headline-lg;
+  line-height: $line-height-headline-lg;
+}
+
+.demo {
+  padding: $space-sm $space-md;
+  background: $color-surface-container-low;
+  border-radius: $radius-full;
+  color: $color-secondary;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.meta {
+  display: grid;
+  gap: $space-md;
+  margin: 0 0 $space-lg;
+}
+
+.metaItem {
+  min-width: 0;
+}
+
+.metaItem dt {
+  margin-bottom: $space-xs;
+  color: $color-secondary;
+  font-size: $font-size-caption;
+  line-height: $line-height-caption;
+}
+
+.metaItem dd {
+  margin: 0;
+  color: $color-on-surface;
+  font-size: $font-size-body-md;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-body-md;
+}
+
+.stage {
+  display: inline-flex;
+  padding: $space-sm;
+  background: $color-info-container;
+  border-radius: $radius-full;
+  color: $color-on-info-container;
+  font-size: $font-size-label-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.totalLabel {
+  margin-bottom: $space-xs;
+  color: $color-secondary;
+  font-size: $font-size-label-md;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-label;
+}
+
+.total {
+  color: $color-primary;
+  font-size: $font-size-money-lg-sm;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  line-height: $line-height-headline-lg;
+}
+
+.note {
+  margin-top: $space-sm;
+  color: $color-secondary;
+  font-size: $font-size-body-sm;
+  line-height: $line-height-body-sm;
+}
+
+@container (min-width: 640px) {
+  .meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: $breakpoint-md) {
+  .card {
+    padding: $space-card-padding;
+  }
+
+  .title {
+    font-size: $font-size-headline-lg;
+  }
+
+  .total {
+    font-size: $font-size-money-lg;
+  }
+}

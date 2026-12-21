@@ -134,3 +134,30 @@
 Проверки: `npm run lint` и `npm run build` завершились успешно. Страница открывается на `http://localhost:3000`, стили применяются через CSS Modules, в консоли браузера ошибок нет.
 
 Новые переменные окружения: не добавлялись.
+
+## 2026-12-21 — Страница заявки: шапка и сводка
+
+Собрана страница заявки: шапка кабинета, номер, дата поступления, этап обработки, число подобранных позиций и предварительная сумма. Учебных материалов и PDF в репозитории нет, поэтому использованы явно обозначенные демонстрационные данные. Сумма считается по позициям и равна `131 786 ₽`.
+
+Изменённые файлы:
+
+- `app/page.js` — Server Component загружает заявку и справочник статусов и передаёт их в `RequestWorkspace`.
+- `app/page.module.scss` — удалены стили временной стартовой страницы.
+- `components/layout/Header/Header.jsx`, `Header.module.scss` — шапка кабинета.
+- `components/request/RequestSummary/RequestSummary.jsx`, `RequestSummary.module.scss` — сводка заявки.
+- `components/request/RequestWorkspace/RequestWorkspace.jsx`, `RequestWorkspace.module.scss` — контейнер страницы, расчёт сводки и передача props.
+- `components/layout/Header/.gitkeep`, `components/request/RequestSummary/.gitkeep`, `components/request/RequestWorkspace/.gitkeep` — удалены заглушки каталогов.
+- `data/request.json` — демонстрационная заявка с 10 позициями, без итоговой суммы.
+- `data/statuses.json` — канонические названия этапов обработки и статусов оплаты.
+- `data/.gitkeep`, `lib/.gitkeep` — удалены заглушки каталогов.
+- `lib/getRequest.js` — фасад доступа к заявке.
+- `lib/getStatuses.js` — доступ к справочнику статусов.
+- `lib/calculations.js` — подсчёт подобранных позиций и предварительной суммы.
+- `lib/format.js` — формат суммы, даты и числа позиций.
+- `lib/calculations.test.mjs`, `lib/format.test.mjs` — unit-тесты суммы `131786` и форматирования.
+- `package.json` — скрипт `npm test`.
+- `docs/progress.md` — запись о выполненной задаче.
+
+Проверки: `npm test`, `npm run lint` и `npm run build` завершились успешно. На странице видны шапка, номер `ДЕМО-2026-001`, дата `21 декабря 2026`, этап «Подбираем товары у поставщиков», `9 из 10 позиций` и предварительная сумма `131 786 ₽`.
+
+Новые переменные окружения: не добавлялись.

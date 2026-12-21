@@ -1,0 +1,38 @@
+{
+  "processingStages": [
+    {
+      "id": "received",
+      "title": "Заявка получена"
+    },
+    {
+      "id": "reviewing",
+      "title": "Проверяем заявку"
+    },
+    {
+      "id": "matching_suppliers",
+      "title": "Подбираем товары у поставщиков"
+    },
+    {
+      "id": "offer_ready",
+      "title": "Коммерческое предложение подготовлено"
+    },
+    {
+      "id": "completed",
+      "title": "Обработка заявки завершена"
+    }
+  ],
+  "paymentStatuses": [
+    {
+      "id": "invoice_not_issued",
+      "title": "Счёт не выставлен"
+    },
+    {
+      "id": "awaiting_payment",
+      "title": "Ожидает оплаты"
+    },
+    {
+      "id": "paid",
+      "title": "Оплачен"
+    }
+  ]
+}

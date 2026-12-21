@@ -1,0 +1,24 @@
+@use "tokens" as *;
+
+.shell {
+  min-height: 100%;
+}
+
+.main {
+  box-sizing: border-box;
+  width: min(100%, $layout-max-width);
+  margin: 0 auto;
+  padding: $space-lg $space-screen-sm-margin $space-xxl;
+}
+
+@media (min-width: $breakpoint-md) {
+  .main {
+    padding-inline: $space-screen-md-margin;
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .main {
+    padding: $space-xl $space-screen-lg-margin $space-xxl;
+  }
+}

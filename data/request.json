@@ -1,0 +1,124 @@
+{
+  "id": "demo-request",
+  "isDemo": true,
+  "number": "ДЕМО-2026-001",
+  "receivedAt": "2026-12-21",
+  "processingStage": "matching_suppliers",
+  "paymentStatus": "invoice_not_issued",
+  "buyer": {
+    "name": "Демонстрационный покупатель",
+    "inn": "0000000000",
+    "details": {}
+  },
+  "payer": {
+    "name": "Демонстрационный плательщик",
+    "inn": "0000000001",
+    "details": {}
+  },
+  "invoice": {
+    "fileUrl": "/invoices/invoice.pdf",
+    "fileName": "invoice.pdf"
+  },
+  "items": [
+    {
+      "id": "1",
+      "requestedName": "Демонстрационная позиция 1 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 1",
+      "quantity": 12,
+      "unit": "шт",
+      "unitPrice": 2450,
+      "shipBy": "2026-12-28",
+      "status": "matched"
+    },
+    {
+      "id": "2",
+      "requestedName": "Демонстрационная позиция 2 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 2",
+      "quantity": 8,
+      "unit": "шт",
+      "unitPrice": 1890,
+      "shipBy": "2026-12-28",
+      "status": "matched"
+    },
+    {
+      "id": "3",
+      "requestedName": "Демонстрационная позиция 3 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 3",
+      "quantity": 20,
+      "unit": "шт",
+      "unitPrice": 760,
+      "shipBy": "2026-12-29",
+      "status": "matched"
+    },
+    {
+      "id": "4",
+      "requestedName": "Демонстрационная позиция 4 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 4",
+      "quantity": 5,
+      "unit": "шт",
+      "unitPrice": 4320,
+      "shipBy": "2026-12-29",
+      "status": "matched"
+    },
+    {
+      "id": "5",
+      "requestedName": "Демонстрационная позиция 5 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 5",
+      "quantity": 15,
+      "unit": "шт",
+      "unitPrice": 980,
+      "shipBy": "2026-12-30",
+      "status": "matched"
+    },
+    {
+      "id": "6",
+      "requestedName": "Демонстрационная позиция 6 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 6",
+      "quantity": 6,
+      "unit": "шт",
+      "unitPrice": 2150,
+      "shipBy": "2026-12-30",
+      "status": "matched"
+    },
+    {
+      "id": "7",
+      "requestedName": "Демонстрационная позиция 7 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 7",
+      "quantity": 10,
+      "unit": "шт",
+      "unitPrice": 870,
+      "shipBy": "2026-12-30",
+      "status": "matched"
+    },
+    {
+      "id": "8",
+      "requestedName": "Демонстрационная позиция 8 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 8",
+      "quantity": 2,
+      "unit": "шт",
+      "unitPrice": 1850,
+      "shipBy": "2026-12-31",
+      "status": "matched"
+    },
+    {
+      "id": "9",
+      "requestedName": "Демонстрационная позиция 9 из заявки клиента",
+      "offeredName": "Демонстрационное предложение поставщика 9",
+      "quantity": 2,
+      "unit": "шт",
+      "unitPrice": 5233,
+      "shipBy": "2026-12-31",
+      "status": "matched"
+    },
+    {
+      "id": "10",
+      "requestedName": "Демонстрационная позиция 10 без предложения поставщика",
+      "offeredName": null,
+      "quantity": 1,
+      "unit": "шт",
+      "unitPrice": null,
+      "shipBy": null,
+      "status": "pending"
+    }
+  ]
+}
