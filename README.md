@@ -42,6 +42,7 @@
 | Данные | JSON | Моковая заявка, стороны, позиции и справочник статусов |
 | Статика | `public/` | PDF-счёт, доступный по URL |
 | Пакетный менеджер | npm | Установка зависимостей и команды запуска |
+| Тесты | Vitest, jsdom, Testing Library | Unit-, integration- и component-тесты |
 
 В репозитории: Next.js `16.5.3`, React `19.3.1`, React DOM `19.3.1`.
 
@@ -110,6 +111,10 @@ styles/
 public/
   invoices/invoice.pdf      демонстрационный PDF-счёт
 docs/                       ТЗ, архитектура, дизайн, план и прогресс
+tests/
+  unit/                     расчёты, view-model и правила счёта
+  integration/              фасады данных и сценарий страницы заявки
+  component/                отдельные блоки интерфейса
 ```
 
 Каждый UI-блок лежит в своей папке: компонент `.jsx` и стили `.module.scss`.
@@ -164,7 +169,8 @@ PORT=3001 npm run start
 - `npm run build` — production-сборка;
 - `npm run start` — production-сервер Next.js;
 - `npm run lint` — ESLint;
-- `npm test` — unit-тесты расчётов и правил кабинета.
+- `npm test` — unit-, integration- и component-тесты Vitest;
+- `npm run test:watch` — Vitest в режиме наблюдения.
 
 ## Публикация на Render
 
@@ -222,7 +228,7 @@ npm run start
 
 - составления ТЗ, стека, дизайна, архитектуры и плана работ;
 - реализации интерфейса, моковых данных, расчётов и правил доступности счёта;
-- написания unit-тестов;
+- написания unit-, integration- и component-тестов;
 - проверки локального запуска, production-сборки, адаптива и скачивания PDF;
 - подготовки этого README.
 
