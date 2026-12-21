@@ -21,10 +21,9 @@ export default function PaymentStatus({ payment }) {
           <p className={styles.description}>{payment.description}</p>
         ) : null}
 
-        <p className={styles.note}>
-          {payment?.independenceNote ??
-            "Оплата учитывается отдельно от обработки заявки. Оплаченный счёт не означает, что подбор товаров завершён."}
-        </p>
+        {payment?.independenceNote ? (
+          <p className={styles.note}>{payment.independenceNote}</p>
+        ) : null}
       </article>
     </section>
   );

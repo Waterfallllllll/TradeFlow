@@ -10,63 +10,43 @@ import InvoicePanel from "@/components/invoice/InvoicePanel/InvoicePanel";
 import ProcessingProgress from "@/components/status/ProcessingProgress/ProcessingProgress";
 import PaymentStatus from "@/components/status/PaymentStatus/PaymentStatus";
 import DemoPanel from "@/components/demo/DemoPanel/DemoPanel";
-import { calculateRequestTotals } from "@/lib/calculations";
-import {
-  formatDate,
-  formatMatchedCount,
-  formatMoney,
-  formatPendingCount,
-} from "@/lib/format";
-import { getProcessingStage } from "@/lib/getStatuses";
-import { getInvoiceView } from "@/lib/invoice";
-import { getItemRows } from "@/lib/items";
-import { getPaymentStatusView } from "@/lib/payment";
-import { getProcessingProgress } from "@/lib/processing";
+import { getRequestView } from "@/lib/getRequestView";
 import styles from "./RequestWorkspace.module.scss";
 
 export default function RequestWorkspace({ request, statuses }) {
   const [processingStage, setProcessingStage] = useState(request.processingStage);
   const [paymentStatus, setPaymentStatus] = useState(request.paymentStatus);
-  const totals = calculateRequestTotals(request.items);
-  const stage = getProcessingStage(statuses, processingStage);
-  const progress = getProcessingProgress(
-    statuses.processingStages,
+  const view = getRequestView({
+    request,
+    statuses,
     processingStage,
-  );
-  const payment = getPaymentStatusView(statuses.paymentStatuses, paymentStatus);
-  const invoice = getInvoiceView(request.invoice, paymentStatus);
-  const itemRows = getItemRows(request.items);
+    paymentStatus,
+  });
 
   return (
     <div className={styles.shell}>
       <Header />
       <main className={styles.main}>
         <RequestSummary
-          number={request.number}
-          receivedAtLabel={formatDate(request.receivedAt)}
-          stageTitle={stage?.title ?? "Этап уточняется"}
-          matchedCountLabel={formatMatchedCount(
-            totals.matchedCount,
-            totals.totalCount,
-          )}
-          preliminaryTotalLabel={formatMoney(totals.preliminaryTotal)}
-          isPreliminary={totals.isPreliminary}
-          isDemo={Boolean(request.isDemo)}
+          number={view.number}
+          receivedAtLabel={view.receivedAtLabel}
+          stageTitle={view.stageTitle}
+          matchedCountLabel={view.matchedCountLabel}
+          preliminaryTotalLabel={view.preliminaryTotalLabel}
+          isPreliminary={view.isPreliminary}
+          isDemo={view.isDemo}
         />
-        <Requisites buyer={request.buyer} payer={request.payer} />
-        <ProcessingProgress progress={progress} />
-        <ItemList items={itemRows} />
+        <Requisites buyer={view.buyer} payer={view.payer} />
+        <ProcessingProgress progress={view.progress} />
+        <ItemList items={view.items} />
         <OfferTotal
-          totalLabel={formatMoney(totals.preliminaryTotal)}
-          matchedCountLabel={formatMatchedCount(
-            totals.matchedCount,
-            totals.totalCount,
-          )}
-          pendingCountLabel={formatPendingCount(totals.pendingCount)}
-          isPreliminary={totals.isPreliminary}
+          totalLabel={view.preliminaryTotalLabel}
+          matchedCountLabel={view.matchedCountLabel}
+          pendingCountLabel={view.pendingCountLabel}
+          isPreliminary={view.isPreliminary}
         />
-        <InvoicePanel invoice={invoice} />
-        <PaymentStatus payment={payment} />
+        <InvoicePanel invoice={view.invoice} />
+        <PaymentStatus payment={view.payment} />
         <DemoPanel
           processingStages={statuses.processingStages}
           paymentStatuses={statuses.paymentStatuses}

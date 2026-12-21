@@ -1,12 +1,9 @@
 import styles from "./InvoicePanel.module.scss";
 
-const UNAVAILABLE_REASON =
-  "Счёт появится, когда коммерческое предложение будет подготовлено.";
-
 export default function InvoicePanel({ invoice }) {
-  const canDownload = Boolean(invoice?.canDownload && invoice?.fileUrl);
+  const canDownload = Boolean(invoice?.canDownload);
   const actionLabel = invoice?.actionLabel ?? "Скачать счёт";
-  const reason = invoice?.reason || UNAVAILABLE_REASON;
+  const reason = invoice?.reason ?? "";
   const reasonId = "invoice-unavailable-reason";
 
   return (
@@ -17,16 +14,14 @@ export default function InvoicePanel({ invoice }) {
 
       <article className={styles.card}>
         <p className={styles.kicker}>PDF-счёт</p>
-        <p className={styles.description}>
-          {invoice?.description ?? "Счёт по этой заявке ещё не сформирован."}
-        </p>
+        <p className={styles.description}>{invoice?.description ?? ""}</p>
 
         <div className={styles.actions}>
           {canDownload ? (
             <a
               className={styles.download}
               href={invoice.fileUrl}
-              download={invoice.fileName || "invoice.pdf"}
+              download={invoice.fileName}
             >
               {actionLabel}
             </a>
@@ -35,14 +30,14 @@ export default function InvoicePanel({ invoice }) {
               className={styles.downloadDisabled}
               type="button"
               disabled
-              aria-describedby={reasonId}
+              aria-describedby={reason ? reasonId : undefined}
             >
               {actionLabel}
             </button>
           )}
         </div>
 
-        {canDownload ? null : (
+        {canDownload || !reason ? null : (
           <p id={reasonId} className={styles.reason}>
             {reason}
           </p>
